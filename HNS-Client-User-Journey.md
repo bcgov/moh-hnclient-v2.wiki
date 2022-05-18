@@ -33,17 +33,17 @@ Service status can be verified by looking for HNS-Client service in 'Services':
 2. Vendor selects the "For Developers" to request access 
 3. The API Gateway portal shows the list of available services 
 4. Vendor selects HNS-ESB
-      a. Vendor can view documentation section to get details about installing the new HNS-Client
-      b. The Vendor has to install the HNS-Client before it can be registered 
+>       a. Vendor can view documentation section to get details about installing the new HNS-Client
+>       b. The Vendor has to install the HNS-Client before it can be registered 
 5. The API Gateway portal displays the request access page
 6. Vendor requests for access and is asked to fill in the following details 
-      a. New Application name - In the context of a vendor requesting access, the recommendation is to add the POS application name or facility name 
-      b. API environment - Please select "Dev" for testing purposes 
-      c. Additional information - The expectation from the Vendor is to add organization id, Facility, Name of contact person and contact details etc.
+>       a. New Application name - In the context of a vendor requesting access, the recommendation is to add the POS application name or facility name 
+>       b. API environment - Please select "Dev" for testing purposes 
+>       c. Additional information - The expectation from the Vendor is to add organization id, Facility, Name of contact person and contact details etc.
 7. Vendor 'Submits' the request 
 8. The API Gateway portal sends an email notification to the API-Owner
 9. The Vendor clicks on the 'Generate Secrets' button and the API Gateway displays a Client ID and Client Secret 
-      a. Please copy this Client ID and Client Secret onto a notepad and will be required to configure the HNS-Client successfully (after the request to access is approved) 
+>       a. Please copy this Client ID and Client Secret onto a notepad and will be required to configure the HNS-Client successfully (after the request to access is approved) 
 
 
 **API Owner approves the request for access:**
