@@ -1,0 +1,111 @@
+# Overview:
+The HNS-Client user journey describes how a vendor can get access to HNS-ESB and run HL7v2 transactions, through HNS-Client, from their POS (Point of Service) software. The following processes must be completed in order to successfully send and receive HL7v2 transactions:
+
+[HNS-Client Installation](https://proactionca.ent.cgi.com/confluence/display/BCMOHAD/HNS-Client+user+journey#HNSClientuserjourney-HNS-Clientinstallation)
+[HNS-Client Registration ](https://proactionca.ent.cgi.com/confluence/display/BCMOHAD/HNS-Client+user+journey#HNSClientuserjourney-HNS-Clientregistration)
+
+
+
+## HNS-Client installer prerequisite:
+* In order to install and configure HNS-Client on Windows operating system, download the hns-client-installer package from https://github.com/bcgov/moh-hnclient-v2/raw/main/hnclient-v2/hns-client-installer.zip
+* Java 11 runtime environment. It is not bundled with with HNS-Client package.
+* .NET Framework 4.6.1 or higher is required  by WinSW. .NET 5 is recommended. This is pre-installed on windows 10, and windows 2016 and up.  It is supported on older versions of windows. It is not bundled with HNS-Client package.
+* Client Id and client secret values from API Gateway. For more information on this step, please refer to [HNS-ESB API request steps](https://proactionca.ent.cgi.com/confluence/display/BCMOHAD/HNS-Client+user+journey#HNSClientuserjourney-HNS-ESBAPIrequeststeps)
+
+## HNS-Client installation steps:
+1. Create HNS-Client folder under C drive and extract the hns-client-installer package to 'C:/HNS-Client'.
+2. Open command prompt and go the the folder 'C:/HNS-Client' and execute 'install' command to install HNS-Client as windows service:
+HNS-Client.exe install.
+![install](https://user-images.githubusercontent.com/79924447/169013065-1cf63d6e-8859-4ada-8109-e4441d83da28.png)
+Keep the command prompt session open for step 4 command. Installation can be verified by looking for HNS-Client service in 'Services':
+![services](https://user-images.githubusercontent.com/79924447/169013373-928baf17-6f19-4b16-9d01-5e39a08bcf07.png)
+3. To start HNS-Client as windows service execute 'start' command as
+HNS-Client.exe start
+![service-start](https://user-images.githubusercontent.com/79924447/169014530-5ede024b-c95a-40e6-b8e8-1ce69a84cd93.png)
+Service status can be verified by looking for HNS-Client service in 'Services': 
+![service-start-status](https://user-images.githubusercontent.com/79924447/169014540-836853df-adb5-4eda-b94f-78bac5df3d4c.png)
+
+## HNS-Client Registration
+### HNS-ESB API access request steps:
+**Vendor requests access to the HNS-ESB via the API Gateway Portal**
+
+1. Vendors logs-in to the API Gateway Portal (https://api-gov-bc-ca.test.api.gov.bc.ca/) 
+2. Vendor selects the "For Developers" to request access 
+3. The API Gateway portal shows the list of available services 
+4. Vendor selects HNS-ESB
+      a. Vendor can view documentation section to get details about installing the new HNS-Client
+      b. The Vendor has to install the HNS-Client before it can be registered 
+5. The API Gateway portal displays the request access page
+6. Vendor requests for access and is asked to fill in the following details 
+      a. New Application name - In the context of a vendor requesting access, the recommendation is to add the POS application name or facility name 
+      b. API environment - Please select "Dev" for testing purposes 
+      c. Additional information - The expectation from the Vendor is to add organization id, Facility, Name of contact person and contact details etc.
+7. Vendor 'Submits' the request 
+8. The API Gateway portal sends an email notification to the API-Owner
+9. The Vendor clicks on the 'Generate Secrets' button and the API Gateway displays a Client ID and Client Secret 
+      a. Please copy this Client ID and Client Secret onto a notepad and will be required to configure the HNS-Client successfully (after the request to access is approved) 
+
+
+**API Owner approves the request for access:**
+
+1. API Owner gets an email notification about and Access Request 
+2. API-Owner logs on to the API Gateway Portal 
+3. API-Owner selects the Namespace. In this context select 'HNS-ESB"
+4. API-Owner selects Consumers to see the Access Requests
+5. API-Owner selects the Access Request to review 
+6. API-Owner reviews the request 
+7. API-Owner provides the necessary permissions. In this context there is only 1 permission to provide 
+8. API-Owner approves the request 
+9. The API Gateway portal sends an email notification to the Vendor who requested access 
+Screenshot of the email notification
+![api-email](https://user-images.githubusercontent.com/79924447/169017063-28307e8e-4fcd-45b1-a9c8-c080c9052aa4.png)
+
+
+## HNS-Client Configuration steps:
+After installing HNS-Client as windows service and requesting access from through the API-Gateway, vendors need to configure the service as per following:
+
+1. Open a new Command prompt session by typing 'cmd' in windows search and run as an administrator:  
+![cmd-as-admin](https://user-images.githubusercontent.com/79924447/169017560-7c872e20-65b7-4161-931d-8384583f5da3.png)                                                                                 
+2. Change directory to HNS-Client by running command "cd C:\HNS-Client"                                                                               
+3. Invoke the configuration batch file by running 'configure-hns-client.bat' and hit enter.
+4. Process will prompt for Client ID. Enter the client id generated during API gateway registration and hit enter:
+![cmd-client-secret](https://user-images.githubusercontent.com/79924447/169017671-492700a3-a40b-4114-82a4-e3e17a3c48ff.png)
+5. Process will prompt for Client Secret. Enter the client secret generated during API gateway registration and hit enter: 
+![cmd-client-id](https://user-images.githubusercontent.com/79924447/169017648-1adb7bdd-40d5-4d39-9da3-a8f4eb2c150f.png)
+6. Users can close the command prompt session after this prompt: 
+![cmd-final-prompt](https://user-images.githubusercontent.com/79924447/169017801-25a3a363-b24b-40cd-a49d-74a7473f3e67.png)
+7. Restart the HNS-Client from 'Services' for new client id and client secret to take effect. 
+![restart](https://user-images.githubusercontent.com/79924447/169017914-4f13b904-967d-45c3-bcf2-a93098cf31ff.png)
+By default, HNS-Client receives requests on port:8080 and socket:5555. Vendors can update these properties by editing following values in C:\HNS-Client\application.properties and restarting the HNS-Client service:
+port = <desired port>
+server-socket=<desired socket>
+
+
+## HNS-Client connection verification steps:
+Steps to run BATHL7 tool
+
+1.Make sure HNS-Client is up and running( Check Services → HNS-Client)
+![service-start-status](https://user-images.githubusercontent.com/79924447/169018135-9fa00e86-37fd-4273-bfca-ea009b20c3f8.png)
+
+2. BATHL7 tool is bundled with HNS-Client package. In order to run BATHL7 tool, open command prompt and execute below command.
+(Please find the latest hns-client-installer.zip in attachment.)
+
+bathl7 input_file_name output_file_name client_address  port
+
+Where :
+
+input_file_name is the name of the input file  and its a mandatory parameter. 
+
+output_file_name is the name of the output file and its a mandatory parameter.
+
+client_address is the ip address of HNS-Client. Its an optional parameter. Default is 127.0.0.1
+
+port is the port of the HNS-Client. Its an optional parameter. Default is 5555
+![bathl7-run](https://user-images.githubusercontent.com/79924447/169018592-3cbd7070-fb80-4ae4-8ba2-a5e2b034dec7.png)
+
+Running the tool will show below message on command tool
+![bathl7-output](https://user-images.githubusercontent.com/79924447/169018617-639ffe1d-1af1-4981-b716-520a62bd5974.png)
+
+## Connecting POS with HNS-Client:
+By default, HNS-Client runs on port number:8080 and socket number: 5555. If POS and HNS-Client are on same machine, then POS can connect to HNS-Client with host: 127.0.0.1 and port: 5555. For HNS-Clients installed on a separate machine, vendors can use the ip address of machine with HNS-Client instead of 127.0.0.1.
+
