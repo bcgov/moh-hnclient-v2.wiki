@@ -29,7 +29,7 @@ Service status can be verified by looking for HNS-Client service in 'Services':
 ### HNS-ESB API access request steps:
 **Vendor requests access to the HNS-ESB via the API Gateway Portal**
 
-1. Vendors logs-in to the API Gateway Portal (https://api-gov-bc-ca.test.api.gov.bc.ca/) 
+1. Vendors logs-in to the API Gateway Portal (https://api.gov.bc.ca/) 
 2. Vendor selects the "For Developers" to request access 
 3. The API Gateway portal shows the list of available services 
 4. Vendor selects HNS-ESB
