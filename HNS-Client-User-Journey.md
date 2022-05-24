@@ -1,7 +1,7 @@
 # Overview:
 The HNS-Client user journey describes how a vendor can get access to HNS-ESB and run HL7v2 transactions, through HNS-Client, from their POS (Point of Service) software. The following processes must be completed in order to successfully send and receive HL7v2 transactions:
 
-[HNS-Client Installation](![image](https://user-images.githubusercontent.com/79924447/170133495-66ca230a-dc02-4987-8c43-d3f3e4e69e72.png))
+[HNS-Client Installation](https://github.com/bcgov/moh-hnclient-v2/wiki/HNS-Client-User-Journey#hns-client-installation-steps)
 [HNS-Client Registration ](https://proactionca.ent.cgi.com/confluence/display/BCMOHAD/HNS-Client+user+journey#HNSClientuserjourney-HNS-Clientregistration)
 
 
