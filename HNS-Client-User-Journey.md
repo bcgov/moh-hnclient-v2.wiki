@@ -77,9 +77,8 @@ After installing HNS-Client as windows service and requesting access from throug
 7. Restart the HNS-Client from 'Services' for new client id and client secret to take effect. 
 ![restart](https://user-images.githubusercontent.com/79924447/169017914-4f13b904-967d-45c3-bcf2-a93098cf31ff.png)
 By default, HNS-Client receives requests on port:8080 and socket:5555. Vendors can update these properties by editing following values in C:\HNS-Client\application.properties and restarting the HNS-Client service:
-port = <desired port>
-server-socket=<desired socket>
 
+server-socket=<port on which server socket is bound>
 
 ## HNS-Client connection verification steps:
 Steps to run BATHL7 tool
