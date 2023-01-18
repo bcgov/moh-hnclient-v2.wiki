@@ -9,6 +9,7 @@ The HNS-Client user journey describes how a vendor can get access to HNS-ESB and
 ## HNS-Client installer prerequisite:
 * In order to install and configure HNS-Client on Windows operating system, download the hns-client-installer package from https://github.com/bcgov/moh-hnclient-v2/raw/main/hnclient-v2/hns-client-installer.zip
 * Java 11 runtime environment. It is not bundled with with HNS-Client package.
+* Check Java version by running java -version command from command line.
 * .NET Framework 4.6.1 or higher is required  by WinSW. .NET 5 is recommended. This is pre-installed on windows 10, and windows 2016 and up.  It is supported on older versions of windows. It is not bundled with HNS-Client package.
 * Client Id and client secret values from API Gateway. For more information on this step, please refer to [HNS-ESB API request steps](https://github.com/bcgov/moh-hnclient-v2/wiki/HNS-Client-User-Journey#hns-esb-api-access-request-steps)
 
@@ -24,6 +25,11 @@ HNS-Client.exe start
 ![service-start](https://user-images.githubusercontent.com/79924447/169014530-5ede024b-c95a-40e6-b8e8-1ce69a84cd93.png)
 Service status can be verified by looking for HNS-Client service in 'Services': 
 ![service-start-status](https://user-images.githubusercontent.com/79924447/169014540-836853df-adb5-4eda-b94f-78bac5df3d4c.png)
+4. If service fails to start, Check HNS-CLIENT-err.log , HNS-CLIENT-wrapper.log
+
+## How to uninstall HNS-Client service
+1. Open command prompt and go the the folder 'C:/HNS-Client' and execute 'uninstall' command to install HNS-Client as windows service:
+ HNS-Client.exe uninstall.
 
 ## HNS-Client Registration
 ### HNS-ESB API access request steps:
@@ -76,7 +82,7 @@ After installing HNS-Client as windows service and requesting access from throug
 ![cmd-final-prompt](https://user-images.githubusercontent.com/79924447/169017801-25a3a363-b24b-40cd-a49d-74a7473f3e67.png)
 7. Restart the HNS-Client from 'Services' for new client id and client secret to take effect. 
 ![restart](https://user-images.githubusercontent.com/79924447/169017914-4f13b904-967d-45c3-bcf2-a93098cf31ff.png)
-By default, HNS-Client receives requests on port:8080 and socket:5555. Vendors can update these properties by editing following values in C:\HNS-Client\application.properties and restarting the HNS-Client service:
+By default, HNS-Client receives requests on port: 5555. Vendors can update these properties by editing following values in C:\HNS-Client\application.properties and restarting the HNS-Client service:
 
 server-socket=<port on which server socket is bound>
 
