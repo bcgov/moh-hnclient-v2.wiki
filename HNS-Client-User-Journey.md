@@ -121,13 +121,13 @@ Running the tool will show below message on command tool
 Common errors vendors can receive while running the Bathl7 tool.
 
 1. Bathl7 tool failed to connect HNClient.
-Check HNClient service has started and running successfully on configured port.
+> Check HNClient service has started and running successfully on configured port.
 
 2. Failed to connect remote server.
-Check if vendor is able to connect HNS-ESB . Ping HNS-ESB url (hnsecure-hostname) from the machine where HNClient is installed.
+> Check if vendor is able to connect HNS-ESB . Ping HNS-ESB url (hnsecure-hostname) from the machine where HNClient is installed.
 
 3. VLDT008E  The Client Facility and HL7 Sending Facility IDs do not match.
-The MSH segment of request message should have registered Client Id as sending facility id(MSH: segment 4).
+> The MSH segment of request message should have registered Client Id as sending facility id(MSH: segment 4).
 
 
 ## Connecting POS with HNS-Client:
