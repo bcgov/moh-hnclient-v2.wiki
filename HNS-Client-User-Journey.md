@@ -117,6 +117,19 @@ port is the port of the HNS-Client. Its an optional parameter. Default is 5555
 Running the tool will show below message on command tool
 ![bathl7-output](https://user-images.githubusercontent.com/79924447/169018617-639ffe1d-1af1-4981-b716-520a62bd5974.png)
 
+## Troubleshoot
+Common errors vendors can receive while running the Bathl7 tool.
+
+1. Bathl7 tool failed to connect HNClient.
+Check HNClient service has started and running successfully on configured port.
+
+2. Failed to connect remote server.
+Check if vendor is able to connect HNS-ESB . Ping HNS-ESB url (hnsecure-hostname) from the machine where HNClient is installed.
+
+3. VLDT008E  The Client Facility and HL7 Sending Facility IDs do not match.
+The MSH segment of request message should have registered Client Id as sending facility id(MSH: segment 4).
+
+
 ## Connecting POS with HNS-Client:
 By default, HNS-Client runs on port number:8080 and socket number: 5555. If POS and HNS-Client are on same machine, then POS can connect to HNS-Client with host: 127.0.0.1 and port: 5555. For HNS-Clients installed on a separate machine, vendors can use the ip address of machine with HNS-Client instead of 127.0.0.1.
 
