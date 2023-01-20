@@ -93,10 +93,8 @@ Steps to run BATHL7 tool
 ![service-start-status](https://user-images.githubusercontent.com/79924447/169018135-9fa00e86-37fd-4273-bfca-ea009b20c3f8.png)
 
 2.If service fails to start, Check HNS-CLIENT-err.log , HNS-CLIENT-wrapper.log
-
-3.Check logs/hnclient.log file to verify HNS-CLIENT started successfully on configured port(server-socket config in application.properties file) 
  
-4. BATHL7 tool is bundled with HNS-Client package. In order to run BATHL7 tool, open command prompt and execute below command.
+3. BATHL7 tool is bundled with HNS-Client package. In order to run BATHL7 tool, open command prompt and execute below command.
 (Please find the latest hns-client-installer.zip in attachment.)
 
 bathl7 input_file_name output_file_name client_address  port
