@@ -84,7 +84,9 @@ After installing HNS-Client as windows service and requesting access from throug
 ![restart](https://user-images.githubusercontent.com/79924447/169017914-4f13b904-967d-45c3-bcf2-a93098cf31ff.png)
 By default, HNS-Client receives requests on port: 5555. Vendors can update these properties by editing following values in C:\HNS-Client\application.properties and restarting the HNS-Client service:
 
-server-socket=<port on which server socket is bound>
+server-socket=port on which server socket is bound (Default value is 5555)
+
+8. Make sure token-endpoint maps to correct url. It differs for sandbox and prod.
 
 ## HNS-Client connection verification steps:
 Steps to run BATHL7 tool
