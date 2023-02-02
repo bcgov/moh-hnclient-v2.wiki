@@ -9,7 +9,7 @@ The HNS-Client user journey describes how a vendor can get access to HNS-ESB and
 ## HNS-Client installer prerequisite:
 * In order to install and configure HNS-Client on Windows operating system, download the hns-client-installer package from https://github.com/bcgov/moh-hnclient-v2/raw/main/hnclient-v2/hns-client-installer.zip
 * Java 11 runtime environment or higher. It is not bundled with with HNS-Client package.
-* Java runtime environment can be downloaded from below link(Recommended)
+* Java runtime environment can be downloaded from below link(Recommended).
 [https://developers.redhat.com/products/openjdk/download](https://urldefense.com/v3/__https:/developers.redhat.com/products/openjdk/download__;!!B_zZkZhI6A!Lh-OmJjVq2_3ygn2MRsrDjoBffDgwW_3kpLVKjBwRnRDns5Uu4jEkaRwka6SGbjiKjwLdUg_pYkS1RxwK-JWOI5GLcWsUnM$)
 * Check Java version by running java -version command from command line.
 * .NET Framework 4.6.1 or higher is required  by WinSW. .NET 5 is recommended. This is pre-installed on windows 10, and windows 2016 and up.  It is supported on older versions of windows. It is not bundled with HNS-Client package.
