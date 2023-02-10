@@ -118,6 +118,8 @@ port is the port of the HNS-Client. Its an optional parameter. Default is 5555
 Running the tool will show below message on command tool
 ![bathl7-output](https://user-images.githubusercontent.com/79924447/169018617-639ffe1d-1af1-4981-b716-520a62bd5974.png)
 
+Note: R031.txt sample request file which is bundled with HNS-Client installer package is for R03 client registry transaction and intended to be a example only. It may not succeed with a valid response. Please use valid request message for successful transaction.
+
 ## Troubleshoot
 Common errors vendors can receive while running the Bathl7 tool.
 
@@ -131,7 +133,7 @@ Common errors vendors can receive while running the Bathl7 tool.
 > The MSH segment of request message should have registered Client Id as sending facility id(MSH: segment 4).
 
 4. TXFR029E  Encryption protocols failed with remote facility.
-> The MSH segment of request message should have a valid receiving facility(MSH: segment 6). Receiving
+> This error can be caused by sending a wrong receiving facility id(MSH: segment 6). Receiving
  facilities are set for each environment. Please check with HNI team for valid receiving facility.
 
 ## Connecting POS with HNS-Client:
