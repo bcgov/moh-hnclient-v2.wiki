@@ -118,7 +118,7 @@ port is the port of the HNS-Client. Its an optional parameter. Default is 5555
 Running the tool will show below message on command tool
 ![bathl7-output](https://user-images.githubusercontent.com/79924447/169018617-639ffe1d-1af1-4981-b716-520a62bd5974.png)
 
-Note: R031.txt sample request file which is bundled with HNS-Client installer package is for R03 client registry transaction and intended to be a example only. It may not succeed with a valid response. Please use valid request message for successful transaction.
+Note: R031.txt sample request file which is bundled with HNS-Client installer package is for R03 client registry transaction and intended to be an example only. It may not succeed with a valid response. Please use valid request message for successful transaction.
 
 ## Troubleshoot
 Common errors vendors can receive while running the Bathl7 tool.
