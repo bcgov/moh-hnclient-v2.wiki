@@ -130,6 +130,9 @@ Common errors vendors can receive while running the Bathl7 tool.
 3. VLDT008E  The Client Facility and HL7 Sending Facility IDs do not match.
 > The MSH segment of request message should have registered Client Id as sending facility id(MSH: segment 4).
 
+4.TXFR029E  Encryption protocols failed with remote facility
+> The MSH segment of request message should have a valid receiving facility(MSH: segment 6). Receiving
+ facilities are set for each environment. Please check with HNI team for valid receiving facility.
 
 ## Connecting POS with HNS-Client:
 By default, HNS-Client runs on port number:8080 and socket number: 5555. If POS and HNS-Client are on same machine, then POS can connect to HNS-Client with host: 127.0.0.1 and port: 5555. For HNS-Clients installed on a separate machine, vendors can use the ip address of machine with HNS-Client instead of 127.0.0.1.
