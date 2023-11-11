@@ -70,9 +70,14 @@ Screenshot of the email notification
 ![api-email](https://user-images.githubusercontent.com/79924447/169017063-28307e8e-4fcd-45b1-a9c8-c080c9052aa4.png)
 
 
-## HNS-Client Configuration steps:
+## HNS-Client Setup and Configuration:
 After installing HNS-Client as windows service and requesting access from through the API-Gateway, vendors need to configure the service as per following:
 
+### Set up HNS-Client to point to the required HNS-ESB
+By default the provided HNS-Client is configured to point to the production instance of HNS-ESB. To change this the "hnsecure-hostname" property must be updated in C:\HNS-Client\application.properties. For UAT testing this should be set to point to the sandbox environment as shown:
+> hnsecure-hostname = hnsesb-sandbox.api.gov.bc.ca
+
+### Follow these configuration steps:
 1. Open a new Command prompt session by typing 'cmd' in windows search and run as an administrator:  
 ![cmd-as-admin](https://user-images.githubusercontent.com/79924447/169017560-7c872e20-65b7-4161-931d-8384583f5da3.png)                                                                                 
 2. Change directory to HNS-Client by running command "cd C:\HNS-Client"                                                                               
