@@ -1,31 +1,31 @@
 # Overview:
 The HNS-Client user journey describes how a vendor can get access to HNS-ESB and run HL7v2 transactions, through HNS-Client, from their POS (Point of Service) software. The following processes must be completed in order to successfully send and receive HL7v2 transactions:
 
-[HNS-Client Installation](https://github.com/bcgov/moh-hnclient-v2/wiki/HNS-Client-User-Journey#hns-client-installation-steps)
-[HNS-Client Registration ](https://github.com/bcgov/moh-hnclient-v2/wiki/HNS-Client-User-Journey#hns-client-registration)
+1. [HNS-Client Installation](https://github.com/bcgov/moh-hnclient-v2/wiki/HNS-Client-User-Journey#hns-client-installation-steps)
+1. [HNS-Client Registration ](https://github.com/bcgov/moh-hnclient-v2/wiki/HNS-Client-User-Journey#hns-client-registration)
+## HNS-Client Installation
+### HNS-Client installer prerequisite:
+* In order to install and configure HNS-Client on a Windows operating system the hns-client-installer package must first be downloaded from https://github.com/bcgov/moh-hnclient-v2/raw/main/hnclient-v2/hns-client-installer.zip.
+* Java 11 runtime environment is required. It is not bundled with with HNS-Client package.
+* .NET Framework 4.6.1 or higher is required by WinSW. .NET 5 is recommended. This is pre-installed on windows 10, and windows 2016 and up.  It is supported on older versions of windows. It is not bundled with HNS-Client package.
+* Client Id and client secret values from API Services are required. For more information on this step, please refer to [HNS-ESB API request steps](https://proactionca.ent.cgi.com/confluence/display/BCMOHAD/HNS-Client+user+journey#HNSClientuserjourney-HNS-ESBAPIrequest)
+### HNS-Client installation steps:
+1. Create a HNS-Client folder under the C drive and extract the hns-client-installer package to 'C:/HNS-Client'.
+2. Open command prompt and go the the folder 'C:/HNS-Client' and execute the 'install' command to install HNS-Client as a windows service:
+_HNS-Client.exe install._
 
-
-
-## HNS-Client installer prerequisite:
-* In order to install and configure HNS-Client on Windows operating system, download the hns-client-installer package from https://github.com/bcgov/moh-hnclient-v2/raw/main/hnclient-v2/hns-client-installer.zip
-* Java 11 runtime environment or higher. It is not bundled with with HNS-Client package. Users can download Java runtime environment from here: 
- [https://developers.redhat.com/products/openjdk/download](https://developers.redhat.com/products/openjdk/download). Please download jre 11 from this page to run HNS client. Recommended: jre-11.0.18-x64 
-* Check Java version by running java -version command from command line.
-* .NET Framework 4.6.1 or higher is required  by WinSW. .NET 5 is recommended. This is pre-installed on windows 10, and windows 2016 and up.  It is supported on older versions of windows. It is not bundled with HNS-Client package.
-* Client Id and client secret values from API Gateway. For more information on this step, please refer to [HNS-ESB API request steps](https://github.com/bcgov/moh-hnclient-v2/wiki/HNS-Client-User-Journey#hns-esb-api-access-request-steps)
-
-## HNS-Client installation steps:
-1. Create HNS-Client folder under C drive and extract the hns-client-installer package to 'C:/HNS-Client'.
-2. Open command prompt and go the the folder 'C:/HNS-Client' and execute 'install' command to install HNS-Client as windows service:
-HNS-Client.exe install.
 ![install](https://user-images.githubusercontent.com/79924447/169013065-1cf63d6e-8859-4ada-8109-e4441d83da28.png)
-Keep the command prompt session open for step 4 command. Installation can be verified by looking for HNS-Client service in 'Services':
+
+Keep the command prompt session open for step 4 command. Installation can be verified by looking for HNS-Client service in 'Services' as shown below:
 ![services](https://user-images.githubusercontent.com/79924447/169013373-928baf17-6f19-4b16-9d01-5e39a08bcf07.png)
-3. To start HNS-Client as windows service execute 'start' command as
-HNS-Client.exe start
+
+3. To start HNS-Client as windows service execute 'start' command as: _HNS-Client.exe start_
+
 ![service-start](https://user-images.githubusercontent.com/79924447/169014530-5ede024b-c95a-40e6-b8e8-1ce69a84cd93.png)
+
 Service status can be verified by looking for HNS-Client service in 'Services': 
 ![service-start-status](https://user-images.githubusercontent.com/79924447/169014540-836853df-adb5-4eda-b94f-78bac5df3d4c.png)
+
 4. If service fails to start, Check HNS-CLIENT-err.log , HNS-CLIENT-wrapper.log
 
 ## How to uninstall HNS-Client service
@@ -33,25 +33,27 @@ Service status can be verified by looking for HNS-Client service in 'Services':
  HNS-Client.exe uninstall.
 
 ## HNS-Client Registration
+The HNS-Client can be registered by requesting access to HNS-ESB.
 ### HNS-ESB API access request steps:
 **Vendor requests access to the HNS-ESB via the API Gateway Portal**
 
-1. Vendors logs-in to the API Gateway Portal (https://api.gov.bc.ca/) 
-2. Vendor selects the "For Developers" to request access 
-3. The API Gateway portal shows the list of available services 
-4. Vendor selects HNS-ESB
->       a. Vendor can view documentation section to get details about installing the new HNS-Client
->       b. The Vendor has to install the HNS-Client before it can be registered 
-5. The API Gateway portal displays the request access page
+1. Vendors logs-in to the [API Services Portal](https://api.gov.bc.ca/) 
+2. Vendor selects the "For Developers" panel under "API Directory" to request access
+3. The API Services Portal shows the list of available services 
+4. Vendor selects HNSESB API from the API Directory listing
+>       a. Vendor can view documentation section, which contains this User Journey, to get details about installing the new HNS-Client
+>       b. As described earlier, the Vendor has to install the HNS-Client before it can be registered 
+5. The API Services Portal then displays the "HNSESB API" service page from where access can be requested for the required environment. Available options are:
+>       a. HNSESB API ( Prod & Sandbox): This should be used when access for UAT testing is required. Note, this should be done prior to connecting to Prod.
+>       b. HNSESB API - Gold cluster: This should be used when access to Production is required. 
 6. Vendor requests for access and is asked to fill in the following details 
->       a. New Application name - In the context of a vendor requesting access, the recommendation is to add the POS application name or facility name 
->       b. API environment - Please select "Dev" for testing purposes 
+>       a. Applications - Select "HNS-Client" 
+>       b. API environment - Please select "sandbox" for UAT purposes and "prod" for Production 
 >       c. Additional information - The expectation from the Vendor is to add organization id, Facility, Name of contact person and contact details etc.
-7. Vendor 'Submits' the request 
-8. The API Gateway portal sends an email notification to the API-Owner
-9. The Vendor clicks on the 'Generate Secrets' button and the API Gateway displays a Client ID and Client Secret 
->       a. Please copy this Client ID and Client Secret onto a notepad and will be required to configure the HNS-Client successfully (after the request to access is approved) 
-
+7. Vendor clicks "Request Access" 
+8. The API Services portal sends an email notification to the API-Owner
+9. The Vendor clicks on the 'Generate Secrets' button and the API Services displays a Client ID and Client Secret 
+>       a. Please copy this Client ID and Client Secret onto a notepad as they will be required to configure the HNS-Client successfully (after the request to access is approved) 
 
 **API Owner approves the request for access:**
 
