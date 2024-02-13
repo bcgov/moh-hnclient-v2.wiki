@@ -74,8 +74,11 @@ Screenshot of the email notification
 After installing HNS-Client as windows service and requesting access from through the API-Gateway, vendors need to configure the service as per following:
 
 ### Set up HNS-Client to point to the required HNS-ESB
-By default the provided HNS-Client is configured to point to the production instance of HNS-ESB. To change this the "hnsecure-hostname" property must be updated in C:\HNS-Client\application.properties. For UAT testing this should be set to point to the sandbox environment as shown:
-> hnsecure-hostname = hnsesb-sandbox.api.gov.bc.ca
+By default the provided HNS-Client is configured to point to the production instance of HNS-ESB. To change this the "hnsecure-hostname" property must be updated in C:\HNS-Client\application.properties. For UAT testing this should be set to point to the sandbox environment. The environment properties are shown below along with the required configuration:
+| Environment  | Endpoint URL  | Configuration |
+| ------------ | ------------- | ------------- |
+| Sandbox      | hnsesb-sandbox.api.gov.bc.ca | hnsecure-hostname = hnsesb-sandbox.api.gov.bc.ca |
+| Production   | hnsesb.api.gov.bc.ca         | hnsecure-hostname = hnsesb.api.gov.bc.ca |
 
 ### Follow these configuration steps:
 1. Open a new Command prompt session by typing 'cmd' in windows search and run as an administrator:  
