@@ -74,7 +74,7 @@ Screenshot of the email notification
 After installing HNS-Client as windows service and requesting access from through the API-Gateway, vendors need to configure the service as per following:
 
 ### Set up HNS-Client to point to the required HNS-ESB
-By default the provided HNS-Client is configured to point to the production instance of HNS-ESB. For UAT testing this should be updated to point to the sandbox environment. To do this application configuration properties must be updated in C:\HNS-Client\application.properties. The properties and their associated values for each environment are shown below. Note, if you switch environments you must update the corresponding values including the token endpoint, as show below.
+By default the provided HNS-Client is configured to point to the production instance of HNS-ESB. For UAT testing this should be updated to point to the sandbox environment. To do this, application configuration properties must be updated in C:\HNS-Client\application.properties. The properties and their associated values for each environment are shown below. Note, if you switch environments you must update the corresponding values including the token endpoint, as show below.
 
 | Application.properties Property Name  | Property Value for Sandbox UAT Env  | Property Value for Production Env |
 | ------------ | ------------- | ------------- |
