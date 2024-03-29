@@ -76,10 +76,13 @@ After installing HNS-Client as windows service and requesting access from throug
 ### Set up HNS-Client to point to the required HNS-ESB
 By default the provided HNS-Client is configured to point to the production instance of HNS-ESB. For UAT testing this should be updated to point to the sandbox environment. To do this, application configuration properties must be updated in C:\HNS-Client\application.properties. The properties and their associated values for each environment are shown below. Note, if you switch environments you must update the corresponding values including the token endpoint, as show below.
 
-| Application.properties Property Name  | Property Value for Sandbox UAT Env  | Property Value for Production Env |
+| Environment  | hnsecure-hostname value  | Token Endpoint |
 | ------------ | ------------- | ------------- |
-| hnsecure-hostname | hnsesb-sandbox.api.gov.bc.ca | hnsesb.api.gov.bc.ca |
-| token-endpoint    | https://common-logon-test.hlth.gov.bc.ca/auth/realms/moh_applications/protocol/openid-connect/token | https://common-logon.hlth.gov.bc.ca/auth/realms/moh_applications/protocol/openid-connect/token |
+| Sandbox      | hnsesb-sandbox.api.gov.bc.ca | https://common-logon-test.hlth.gov.bc.ca/auth/realms/moh_applications/protocol/openid-connect/token |
+| Training     | hnsesb-trn.api.gov.bc.ca | https://common-logon-test.hlth.gov.bc.ca/auth/realms/moh_applications/protocol/openid-connect/token |
+| Conformance 1| hnsesb-vc1.api.gov.bc.ca | https://common-logon-test.hlth.gov.bc.ca/auth/realms/moh_applications/protocol/openid-connect/token |
+| Production   | hnsesb.api.gov.bc.ca         | https://common-logon.hlth.gov.bc.ca/auth/realms/moh_applications/protocol/openid-connect/token |
+
 
 ### Follow these configuration steps:
 1. Open a new Command prompt session by typing 'cmd' in windows search and run as an administrator:  
