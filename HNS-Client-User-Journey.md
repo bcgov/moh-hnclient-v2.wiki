@@ -80,7 +80,7 @@ By default the provided HNS-Client is configured to point to the production inst
 | ------------ | ------------- | ------------- |
 | Sandbox      | hnsesb-sandbox.api.gov.bc.ca | https://common-logon-test.hlth.gov.bc.ca/auth/realms/moh_applications/protocol/openid-connect/token |
 | Training     | hnsesb-trn.api.gov.bc.ca | https://common-logon-test.hlth.gov.bc.ca/auth/realms/moh_applications/protocol/openid-connect/token |
-| Conformance 1| hnsesb-vc1.api.gov.bc.ca | https://common-logon-test.hlth.gov.bc.ca/auth/realms/moh_applications/protocol/openid-connect/token |
+| Conformance  | hnsesb-vc1.api.gov.bc.ca | https://common-logon-test.hlth.gov.bc.ca/auth/realms/moh_applications/protocol/openid-connect/token |
 | Production   | hnsesb.api.gov.bc.ca         | https://common-logon.hlth.gov.bc.ca/auth/realms/moh_applications/protocol/openid-connect/token |
 
 
