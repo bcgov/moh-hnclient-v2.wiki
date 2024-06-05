@@ -85,7 +85,16 @@ By default the provided HNS-Client is configured to point to the production inst
 | Training     | hnsesb-trn.api.gov.bc.ca | https://common-logon-test.hlth.gov.bc.ca/auth/realms/moh_applications/protocol/openid-connect/token |
 | Conformance  | hnsesb-vc1.api.gov.bc.ca | https://common-logon-test.hlth.gov.bc.ca/auth/realms/moh_applications/protocol/openid-connect/token |
 | Production   | hnsesb.api.gov.bc.ca         | https://common-logon.hlth.gov.bc.ca/auth/realms/moh_applications/protocol/openid-connect/token |
+### Multi Instance Installation
+Multiple installations of the HNS-Client on the same machine are possible. But each instance needs to read a Client ID and Secret pair specified as environment variables. The default environment variables names for these are:
+	MOH_HNCLIENT_ID 
+	MOH_HNCLIENT_SECRET
+When more than one instance exists the "client-env" application property must be set to indicate the instance. Then the client ID and secret will be taken from environment variables that have the value of "client-env" suffixed to them e.g. For Test set it to "TEST" and the env var names will be: 
+	MOH_HNCLIENT_ID_TEST 
+	MOH_HNCLIENT_SECRET_TEST
+The "client-env" property is not set by default so the default environment variables names are used. If not left blank allowed values for "client-env" are: TEST, VC1, TRN, PROD.
 
+Each instance can also then be configured to point to a different HNS-ESB using the value from the table in https://github.com/bcgov/moh-hnclient-v2/wiki/HNS-Client-User-Journey#set-up-hns-client-to-point-to-the-required-hns-esb.
 
 ### Follow these configuration steps:
 1. Open a new Command prompt session by typing 'cmd' in windows search and run as an administrator:  
