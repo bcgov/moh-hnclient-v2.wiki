@@ -28,6 +28,9 @@ Service status can be verified by looking for HNS-Client service in 'Services':
 
 4. If service fails to start, Check HNS-CLIENT-err.log , HNS-CLIENT-wrapper.log
 
+### Multi Instance Installation
+Multiple instances of HNS-Client can be installed on the same machine but as service names must be unique each HNS-Client instance must be given a unique name. To do this edit the configuration file HNS-Client.xml. The "id" property has a default value of "HNS-Client". Change this property's value to a name that reflects your HNS Client instance purpose e.g. HNS-Client-test. Change the "name" and "description" properties also. Each instance can then also configure the application for use as detailed in https://github.com/bcgov/moh-hnclient-v2/wiki/HNS-Client-User-Journey#set-up-hns-client-to-point-to-the-required-hns-esb.
+
 ## How to uninstall HNS-Client service
 1. Open command prompt and go the the folder 'C:/HNS-Client' and execute 'uninstall' command to install HNS-Client as windows service:
  HNS-Client.exe uninstall.
