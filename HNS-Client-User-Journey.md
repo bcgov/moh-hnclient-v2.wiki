@@ -111,7 +111,7 @@ HNS-Client requires a Client ID and Secret pair. These are specified as environm
 ![Enter Client ID](https://github.com/bcgov/moh-hnclient-v2/assets/80367247/0d783483-7a20-4063-8971-38d445bd1b90)
 5. The process will prompt for Client Secret. Enter the client secret generated during API gateway registration and hit enter: 
 ![Enter Secret](https://github.com/bcgov/moh-hnclient-v2/assets/80367247/c14a2ff6-c7c6-45ea-ac64-5001e82c8416)
-6. The process will prompt the user for the installation type. This is to facilitate some cases where multiple instances of HNS-Client are required on the same machine. If you are not installing multiple instances enter '0'. Otherwise read for more details.
+6. The process will prompt the user for the installation type. This is to facilitate some cases where multiple instances of HNS-Client are required on the same machine. If you are not installing multiple instances enter '0'. Otherwise see https://github.com/bcgov/moh-hnclient-v2/wiki/HNS-Client-User-Journey#multi-instance-installation---environment-variable-setup for more details.
 7. The process will inform the user of what environment variables were set. Users can close the command prompt session after this prompt.
 7. Restart the HNS-Client from 'Services' for new client id and client secret to take effect. 
 ![restart](https://user-images.githubusercontent.com/79924447/169017914-4f13b904-967d-45c3-bcf2-a93098cf31ff.png)
