@@ -10,7 +10,7 @@ The HNS-Client user journey describes how a vendor can get access to HNS-ESB and
 * .NET Framework 4.6.1 or higher is required by WinSW. .NET 5 is recommended. This is pre-installed on windows 10, and windows 2016 and up.  It is supported on older versions of windows. It is not bundled with HNS-Client package.
 * Client Id and client secret values from API Services are required. For more information on this step, please refer to [HNS-ESB API request steps](https://proactionca.ent.cgi.com/confluence/display/BCMOHAD/HNS-Client+user+journey#HNSClientuserjourney-HNS-ESBAPIrequest)
 ### HNS-Client installation steps:
-1. Create a HNS-Client folder under the C drive and extract the hns-client-installer package to 'C:/HNS-Client'.
+1. Create a HNS-Client folder under the C drive and extract the hns-client-installer package to 'C:/HNS-Client'. (Note, if you intend installing multiple instances of HNS-Client on the same machine then a copy of the hns-client-installer package can be made for each instance required. Then configuration can be maintained in each, see sections titled "Multi Instance Installation" for more information.)
 2. Open command prompt and go the the folder 'C:/HNS-Client' and execute the 'install' command to install HNS-Client as a windows service:
 _HNS-Client.exe install._
 
@@ -85,7 +85,8 @@ By default the provided HNS-Client is configured to point to the production inst
 | Training     | hnsesb-trn.api.gov.bc.ca | https://common-logon-test.hlth.gov.bc.ca/auth/realms/moh_applications/protocol/openid-connect/token |
 | Conformance  | hnsesb-vc1.api.gov.bc.ca | https://common-logon-test.hlth.gov.bc.ca/auth/realms/moh_applications/protocol/openid-connect/token |
 | Production   | hnsesb.api.gov.bc.ca         | https://common-logon.hlth.gov.bc.ca/auth/realms/moh_applications/protocol/openid-connect/token |
-### Multi Instance Installation
+
+### Multi Instance Installation - Application Configuration
 Multiple installations of the HNS-Client on the same machine are possible. But each instance needs to read a Client ID and Secret pair specified as environment variables. The default environment variables names for these are:
 * MOH_HNCLIENT_ID
 * MOH_HNCLIENT_SECRET
@@ -98,24 +99,45 @@ The "client-env" property is not set by default so the default environment varia
 
 Each instance can also then be configured to point to a different HNS-ESB using the value from the table in https://github.com/bcgov/moh-hnclient-v2/wiki/HNS-Client-User-Journey#set-up-hns-client-to-point-to-the-required-hns-esb.
 
-### Follow these configuration steps:
-1. Open a new Command prompt session by typing 'cmd' in windows search and run as an administrator:  
-![cmd-as-admin](https://user-images.githubusercontent.com/79924447/169017560-7c872e20-65b7-4161-931d-8384583f5da3.png)                                                                                 
-2. Change directory to HNS-Client by running command "cd C:\HNS-Client"                                                                               
+By default HNS-Client receives requests on port 5555. This must be unique for each instance. The port is specified using the "server-socket" application property. It can be updated as required e.g. server-socket=6666.
+
+### Configuration of the environment variables:
+HNS-Client requires a Client ID and Secret pair. These are specified as environment variables. The following steps show how to set up these environment variables.
+1.  Open a new Command prompt session by typing 'cmd' in windows search and run as an administrator:  
+![cmd-as-admin](https://user-images.githubusercontent.com/79924447/169017560-7c872e20-65b7-4161-931d-8384583f5da3.png)
+2. Change directory to HNS-Client directory, created earlier, by running command "cd C:\HNS-Client"                                                                               
 3. Invoke the configuration batch file by running 'configure-hns-client.bat' and hit enter.
-4. Process will prompt for Client ID. Enter the client id generated during API gateway registration and hit enter:
-![cmd-client-secret](https://user-images.githubusercontent.com/79924447/169017671-492700a3-a40b-4114-82a4-e3e17a3c48ff.png)
-5. Process will prompt for Client Secret. Enter the client secret generated during API gateway registration and hit enter: 
-![cmd-client-id](https://user-images.githubusercontent.com/79924447/169017648-1adb7bdd-40d5-4d39-9da3-a8f4eb2c150f.png)
-6. Users can close the command prompt session after this prompt: 
-![cmd-final-prompt](https://user-images.githubusercontent.com/79924447/169017801-25a3a363-b24b-40cd-a49d-74a7473f3e67.png)
+4. The process will prompt for Client ID. Enter the client id generated during API gateway registration and hit enter:
+![Enter Client ID](https://github.com/bcgov/moh-hnclient-v2/assets/80367247/0d783483-7a20-4063-8971-38d445bd1b90)
+5. The process will prompt for Client Secret. Enter the client secret generated during API gateway registration and hit enter: 
+![Enter Secret](https://github.com/bcgov/moh-hnclient-v2/assets/80367247/c14a2ff6-c7c6-45ea-ac64-5001e82c8416)
+6. The process will prompt the user for the installation type. This is to facilitate some cases where multiple instances of HNS-Client are required on the same machine. If you are not installing multiple instances enter '0'. Otherwise read for more details.
+7. The process will inform the user of what environment variables were set. Users can close the command prompt session after this prompt.
 7. Restart the HNS-Client from 'Services' for new client id and client secret to take effect. 
 ![restart](https://user-images.githubusercontent.com/79924447/169017914-4f13b904-967d-45c3-bcf2-a93098cf31ff.png)
-By default, HNS-Client receives requests on port: 5555. Vendors can update these properties by editing following values in C:\HNS-Client\application.properties and restarting the HNS-Client service:
 
-server-socket=port on which server socket is bound (Default value is 5555)
+### Multi Instance Installation - Environment Variable setup
+Multiple installations of the HNS-Client on the same machine are possible. Each instance requires a unique environment variables pair. The configuration script allows these environment variables to be set with unique names for each instance of the HNS Client based on the menu selection below. 
+![Configuration Menu](https://github.com/bcgov/moh-hnclient-v2/assets/80367247/45151c47-41d1-4e31-8e39-a5e2825c52e8)
 
-8. Make sure token-endpoint maps to correct url. It differs for sandbox and prod.
+Based on the entered value variable pairs will be created with the following names for the listed instances:
+* Default
+  * MOH_HNCLIENT_ID
+  * MOH_HNCLIENT_SECRET
+* Test
+  * MOH_HNCLIENT_ID_TEST
+  * MOH_HNCLIENT_SECRET_TEST
+* Compliance
+  * MOH_HNCLIENT_ID_VC1
+  * MOH_HNCLIENT_SECRET_VC1
+* Training
+  * MOH_HNCLIENT_TRN
+  * MOH_HNCLIENT_SECRET_TRN
+* Production
+  * MOH_HNCLIENT_PROD
+  * MOH_HNCLIENT_SECRET_PROD
+
+Note, matching environment configuration in the application as described in https://github.com/bcgov/moh-hnclient-v2/wiki/HNS-Client-User-Journey#multi-instance-installation-1 must also be made.
 
 ## HNS-Client connection verification steps:
 Steps to run BATHL7 tool
