@@ -48,7 +48,7 @@ The HNS-Client can be registered by requesting access to HNS-ESB.
 >       b. As described earlier, the Vendor has to install the HNS-Client before it can be registered 
 5. The API Services Portal then displays the "HNSESB API" service page from where access can be requested for the required environment. Available options are:
 >       a. HNSESB API (Sandbox): This should be used to get access to the sandbox environment for UAT testing. Note, UAT testing must be done prior to connecting to Prod.
->       b. HNSESB API - (Production - Gold Cluster): This should be used when access to Production is required. 
+>       b. HNSESB API (Training & Conformance OR Production) Gold Cluster: This should be used when access to the Training and/or Conformance environments or Production access is required.
 6. Vendor requests for access and is asked to fill in the following details 
 >       a. Applications - Select "HNS-Client" 
 >       b. API environment - Please select "sandbox" for UAT purposes and "prod" for Production 
