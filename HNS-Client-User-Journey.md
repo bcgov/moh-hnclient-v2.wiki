@@ -5,7 +5,7 @@ The HNS-Client user journey describes how a vendor can get access to HNS-ESB and
 1. [HNS-Client Registration ](https://github.com/bcgov/moh-hnclient-v2/wiki/HNS-Client-User-Journey#hns-client-registration)
 ## HNS-Client Installation
 ### HNS-Client installer prerequisite:
-* In order to install and configure HNS-Client on a Windows operating system the hns-client-installer package must first be downloaded from https://github.com/bcgov/moh-hnclient-v2/raw/main/hnclient-v2/hns-client-installer.zip.
+* In order to install and configure HNS-Client on a Windows operating system the hns-client-installer package must first be downloaded from https://github.com/bcgov/moh-hnclient-v2/raw/main/hnclient-installer/hns-client-installer.zip.
 * Java 11 runtime environment is required. It is not bundled with with HNS-Client package.
 * .NET Framework 4.6.1 or higher is required by WinSW. .NET 5 is recommended. This is pre-installed on windows 10, and windows 2016 and up.  It is supported on older versions of windows. It is not bundled with HNS-Client package.
 * Client Id and client secret values from API Services are required. For more information on this step, please refer to [HNS-ESB API request steps](https://proactionca.ent.cgi.com/confluence/display/BCMOHAD/HNS-Client+user+journey#HNSClientuserjourney-HNS-ESBAPIrequest)
