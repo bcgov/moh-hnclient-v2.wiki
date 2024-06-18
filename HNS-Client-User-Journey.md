@@ -9,6 +9,8 @@ The HNS-Client user journey describes how a vendor can get access to HNS-ESB and
 * Java 11 runtime environment is required. It is not bundled with with HNS-Client package.
 * .NET Framework 4.6.1 or higher is required by WinSW. .NET 5 is recommended. This is pre-installed on windows 10, and windows 2016 and up.  It is supported on older versions of windows. It is not bundled with HNS-Client package.
 * Client Id and client secret values from API Services are required. For more information on this step, please refer to [HNS-ESB API request steps](https://proactionca.ent.cgi.com/confluence/display/BCMOHAD/HNS-Client+user+journey#HNSClientuserjourney-HNS-ESBAPIrequest)
+### Multi Instance Installation
+Multiple instances of HNS-Client can be installed on the same machine but as service names must be unique each HNS-Client instance must be given a unique name. To do this edit the configuration file HNS-Client.xml. The "id" property has a default value of "HNS-Client". Change this property's value to a name that reflects your HNS Client instance purpose e.g. HNS-Client-test. Change the "name" and "description" properties also. Each instance can then also configure the application for use as detailed in https://github.com/bcgov/moh-hnclient-v2/wiki/HNS-Client-User-Journey#set-up-hns-client-to-point-to-the-required-hns-esb.
 ### HNS-Client installation steps:
 1. Create a HNS-Client folder under the C drive and extract the hns-client-installer package to 'C:/HNS-Client'. (Note, if you intend installing multiple instances of HNS-Client on the same machine then a copy of the hns-client-installer package can be made for each instance required. Then configuration can be maintained in each, see sections titled "Multi Instance Installation" for more information.)
 2. Open command prompt and go the the folder 'C:/HNS-Client' and execute the 'install' command to install HNS-Client as a windows service:
@@ -27,9 +29,6 @@ Service status can be verified by looking for HNS-Client service in 'Services':
 ![service-start-status](https://user-images.githubusercontent.com/79924447/169014540-836853df-adb5-4eda-b94f-78bac5df3d4c.png)
 
 4. If service fails to start, Check HNS-CLIENT-err.log , HNS-CLIENT-wrapper.log
-
-### Multi Instance Installation
-Multiple instances of HNS-Client can be installed on the same machine but as service names must be unique each HNS-Client instance must be given a unique name. To do this edit the configuration file HNS-Client.xml. The "id" property has a default value of "HNS-Client". Change this property's value to a name that reflects your HNS Client instance purpose e.g. HNS-Client-test. Change the "name" and "description" properties also. Each instance can then also configure the application for use as detailed in https://github.com/bcgov/moh-hnclient-v2/wiki/HNS-Client-User-Journey#set-up-hns-client-to-point-to-the-required-hns-esb.
 
 ## How to uninstall HNS-Client service
 1. Open command prompt and go the the folder 'C:/HNS-Client' and execute 'uninstall' command to install HNS-Client as windows service:
