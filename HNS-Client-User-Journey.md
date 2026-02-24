@@ -149,7 +149,8 @@ To accommodate all connected parties, there is an application property in HNS-Cl
 
 The property defaults to 'false' (standard for most connected applictions) and the property can be ignored unless the missing carriage returns causes an issue for your connected application. If so, set it to true and all message characters including trailing carriage returns will be returned.
 
-(at the bottom of HNS-Client's application.properties)
+(located at the bottom of HNS-Client's application.properties)
+
 **preserve-message=true**
 
 As of February 2026, the only connected party that requires "preserve-message=true" in their HNS-Client configuration is BC Emergency Health Services (BCEHS) running their PC-DES application.
