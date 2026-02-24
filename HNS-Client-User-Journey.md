@@ -142,6 +142,18 @@ Based on the entered value variable pairs will be created with the following nam
 
 Note, matching environment configuration in the application as described in https://github.com/bcgov/moh-hnclient-v2/wiki/HNS-Client-User-Journey#multi-instance-installation-1 must also be made.
 
+## Other Config - Whitespace trimming
+Depending on the nature of any given client's point-of-service (POS) software that connects to HNS-Client to run HL7v2 transactions, the HL7v2 response messages may or may not require any additional whitespace characters (spaces, tabs, new lines and/or carriage returns) to be trimmed from the message body in order to be consumed properly by the POS software.
+
+To accommodate all connected parties, there is an application property in HNS-Client to indicate if the message should be returned untrimmed from HNS Client. Trimming the message is the default behaviour and removes additional characters from the beginning and end of the message string. This includes carriage returns after the message content. As removing these caused an issue for some connected applications, this property was added to allow these connected partners preserve the message while at the same time not affecting connected partners that had already installed and successfully tested HNS-Client with trimmed messages.
+
+The property defaults to 'false' (standard for most connected applictions) and the property can be ignored unless the missing carriage returns causes an issue for your connected application. If so, set it to true and all message characters including trailing carriage returns will be returned.
+
+(at the bottom of HNS-Client's application.properties)
+**preserve-message=true**
+
+As of February 2026, the only connected party that requires "preserve-message=true" in their HNS-Client configuration is BC Emergency Health Services (BCEHS) running their PC-DES application.
+
 ## HNS-Client connection verification steps:
 Steps to run BATHL7 tool
 
