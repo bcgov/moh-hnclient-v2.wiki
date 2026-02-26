@@ -147,13 +147,13 @@ Depending on the nature of any given client's point-of-service (POS) software th
 
 To accommodate all connected parties, there is an application property in HNS-Client to indicate if the message should be returned untrimmed from HNS Client. Trimming the message is the default behaviour and removes additional characters from the beginning and end of the message string. This includes carriage returns after the message content. As removing these caused an issue for some connected applications, this property was added to allow these connected partners preserve the message while at the same time not affecting connected partners that had already installed and successfully tested HNS-Client with trimmed messages.
 
-The property defaults to 'false' (standard for most connected applictions) and the property can be ignored unless the missing carriage returns causes an issue for your connected application. If so, set it to true and all message characters including trailing carriage returns will be returned.
+The property defaults to 'false' (standard for most connected applications) and the property can be ignored unless the missing carriage returns causes an issue for your connected application. If so, set it to true and all message characters including trailing carriage returns will be returned.
 
 (located at the bottom of HNS-Client's application.properties)
 
 **preserve-message=true**
 
-As of February 2026, the only connected party that requires "preserve-message=true" in their HNS-Client configuration is BC Emergency Health Services (BCEHS) running their PC-DES application.
+If a connected partner is experiencing unexpected results during their UAT phase, then it's worth toggling this property value to true/false and retesting to see if that resolves the issues.
 
 ## HNS-Client connection verification steps:
 Steps to run BATHL7 tool
